@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clustrix AI | Detect Customer Churn with Anomaly Clustering</title>
+  <meta name="description" content="Unsupervised clustering analytics mapping customer behavioral deviations to isolate high-risk churn indicators before they trigger standard rules.">
+  
+  <!-- SEO & Open Graph -->
+  <meta property="og:title" content="Clustrix AI | Detect Customer Churn with Anomaly Clustering">
+  <meta property="og:description" content="High-dimensional customer drift detection using advanced unsupervised clustering.">
+  <meta property="og:type" content="website">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Cinematic Noise & Glow Layers -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow-1" id="glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow-2" id="glow-2" aria-hidden="true"></div>
+
+  <!-- Custom Cursor System -->
+  <div class="custom-cursor" id="cursor-core" aria-hidden="true"></div>
+  <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Live Status Bar -->
+  <div class="live-status-bar" aria-label="System status">
+    <div class="live-status-container">
+      <div class="live-status-indicator">
+        <span class="status-green-dot" aria-hidden="true"></span>
+        <span>Clustrix Core Engine: Online</span>
+      </div>
+      <div>
+        <span>Model latency: 142ms</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header id="main-header">
+    <div class="header-container">
+      <a href="#" class="logo" id="header-logo" aria-label="Clustrix AI Home">
+        <div class="logo-icon" aria-hidden="true">
+          <div class="logo-circle"></div>
+          <div class="logo-dot"></div>
+        </div>
+        <span>CLUSTRIX AI</span>
+      </a>
+      
+      <nav class="nav-links" id="main-nav" aria-label="Main Navigation">
+        <a href="#how-it-works" class="nav-link" id="nav-how">How it Works</a>
+        <a href="#dashboard" class="nav-link" id="nav-dash">Interactive Demo</a>
+        <a href="#impact" class="nav-link" id="nav-impact">Impact</a>
+        <a href="#capabilities" class="nav-link" id="nav-caps">Capabilities</a>
+        <a href="#pricing" class="nav-link" id="nav-pricing">Pricing</a>
+        <a href="#contact" class="nav-link" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="audio-toggle" id="btn-audio-toggle" aria-label="Toggle interface sounds" title="Toggle audio feedback">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="audio-icon">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" class="audio-waves-1"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" class="audio-waves-2"></path>
+          </svg>
+        </button>
+        
+        <button class="cmd-badge" id="btn-cmd-palette" aria-label="Open Command Palette" title="Command Menu">
+          <span>⌘</span><span>K</span>
+        </button>
+        
+        <div class="btn-magnetic-container">
+          <a href="#contact" class="btn-premium btn-primary" id="btn-header-cta">
+            <span class="btn-text">Request Demo</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+      
+      <button class="menu-btn" id="btn-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SECTION
+         ========================================================================== -->
+    <section class="hero" id="hero-section">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="scan-beam" aria-hidden="true"></div>
+      
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>V3.0 Churn Clustering Engine Live</span>
+          </div>
+          <h1>Detect Customer Churn Before It Happens</h1>
+          <p class="hero-desc">
+            Unsupervised clustering algorithms map millions of behavioral dimensions to isolate subtle customer drift and unusual deviations—long before standard threshold rules trigger.
+          </p>
+          <div class="hero-actions">
+            <div class="btn-magnetic-container">
+              <a href="#dashboard" class="btn-premium btn-primary" id="btn-hero-primary">
+                <span class="btn-text">Explore Interactive Demo</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </a>
+            </div>
+            <div class="btn-magnetic-container">
+              <a href="#how-it-works" class="btn-premium btn-secondary" id="btn-hero-secondary">
+                <span class="btn-text">How It Works</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+          
+          <div class="hero-stats-panel">
+            <div class="hero-stat-card glass-card" id="card-stat-1">
+              <span class="num" id="stat-num-1">42%</span>
+              <span class="label">Churn Reduction</span>
+            </div>
+            <div class="hero-stat-card glass-card" id="card-stat-2">
+              <span class="num" id="stat-num-2">15x</span>
+              <span class="label">Average ROI</span>
+            </div>
+            <div class="hero-stat-card glass-card" id="card-stat-3">
+              <span class="num" id="stat-num-3">3wk</span>
+              <span class="label">Implementation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-container" id="hero-visual-area">
+          <div class="glow-spot glow-spot-primary" aria-hidden="true"></div>
+          <div class="glow-spot glow-spot-secondary" aria-hidden="true"></div>
+          
+          <!-- Floating card 1: Active alarm -->
+          <div class="floating-glass-card f-card-1" id="f-card-active-alarm">
+            <div class="card-header-flex">
+              <span class="card-title-mini">CRITICAL DETECTION</span>
+              <span class="alert-dot-pulse" aria-hidden="true"></span>
+            </div>
+            <div class="anomaly-alert-preview">
+              <div class="alert-text-mini">
+                <strong>Cust-9804</strong>: 3.4σ API volume decline detected
+              </div>
+            </div>
+            <div class="anomaly-alert-preview" style="background: rgba(139, 92, 246, 0.08); border-color: rgba(139, 92, 246, 0.15); margin-top: 8px;">
+              <div class="alert-text-mini">
+                Risk Factor: <strong>94% Confidence</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating card 2: Sparkline graph -->
+          <div class="floating-glass-card f-card-2" id="f-card-spark">
+            <div class="card-header-flex">
+              <span class="card-title-mini">Global Churn Risk</span>
+              <span class="alert-text-mini" style="color: #10b981;">↓ 18.2%</span>
+            </div>
+            <div class="card-val-big" id="spark-card-val">7.4%</div>
+            <svg class="sparkline" id="hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="sparkline-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M 0 25 Q 10 18 20 22 T 40 10 T 60 18 T 80 8 T 100 15 L 100 30 L 0 30 Z" fill="url(#sparkline-grad)"/>
+              <path d="M 0 25 Q 10 18 20 22 T 40 10 T 60 18 T 80 8 T 100 15" fill="none" stroke="var(--primary)" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <!-- Floating card 3: Cluster visual preview -->
+          <div class="floating-glass-card f-card-3" id="f-card-centroid">
+            <div class="card-header-flex">
+              <span class="card-title-mini">Active Centroids</span>
+              <span class="alert-text-mini">3 Clusters</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 0.5rem;">
+              <span class="alert-text-mini" style="color: var(--accent-cyan);">● Core Users</span>
+              <span class="alert-text-mini" style="color: var(--secondary);">● Power Users</span>
+              <span class="alert-text-mini" style="color: var(--accent-neon);">▲ Outliers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         STICKY STORYTELLING SECTION
+         ========================================================================== -->
+    <section class="story-section" id="how-it-works">
+      <div class="story-sticky-wrapper">
+        <div class="story-content-box">
+          <div class="story-progress-indicator" aria-hidden="true">
+            <div class="progress-bar-line"></div>
+            <div class="progress-bar-line-active" id="story-progress-bar"></div>
+            <div class="progress-step-dot active" id="dot-s1" title="Normal Behavior"></div>
+            <div class="progress-step-dot" id="dot-s2" title="Hidden Drift"></div>
+            <div class="progress-step-dot" id="dot-s3" title="Outlier Emerges"></div>
+            <div class="progress-step-dot" id="dot-s4" title="Risk Escalates"></div>
+            <div class="progress-step-dot" id="dot-s5" title="Retention Trigger"></div>
+          </div>
+
+          <div class="story-card-stack">
+            <!-- Step 1 -->
+            <div class="story-card active" id="story-card-1">
+              <span class="step-num">Stage 1</span>
+              <h3>Normal Behavior</h3>
+              <p>Customers operate within dense, highly organized clusters mapping regular login frequencies, healthy transaction patterns, and typical API load profiles.</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="story-card" id="story-card-2">
+              <span class="step-num">Stage 2</span>
+              <h3>Hidden Drift</h3>
+              <p>Subtle, multi-dimensional changes begin. A customer wiggles away from their centroid. Individually, their metrics look normal, but the correlation vectors signal structural drift.</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="story-card" id="story-card-3">
+              <span class="step-num">Stage 3</span>
+              <h3>Outlier Emerges</h3>
+              <p>As deviations widen, clustering models classify the customer as an anomaly. They break away from standard user spheres, mapping into isolated outlier space.</p>
+            </div>
+            <!-- Step 4 -->
+            <div class="story-card" id="story-card-4">
+              <span class="step-num">Stage 4</span>
+              <h3>Risk Escalates</h3>
+              <p>Clustrix AI scores the anomaly. Historical risk correlations map the exact distance from baseline user metrics, predicting a 92% likelihood of churn within 14 days.</p>
+            </div>
+            <!-- Step 5 -->
+            <div class="story-card" id="story-card-5">
+              <span class="step-num">Stage 5</span>
+              <h3>Retention Trigger</h3>
+              <p>Automated webhooks instantly sync the risk profile. Clustrix delivers tailored incentives, customer service flags, or billing credits to recover the account instantly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-visual-box">
+          <canvas id="story-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         INTERACTIVE ANALYTICS DASHBOARD PREVIEW
+         ========================================================================== -->
+    <section class="dashboard-sec" id="dashboard">
+      <h2>Interactive Analytics Dashboard</h2>
+      <p class="dashboard-desc">
+        Interact with the live simulator below. Adjust settings, select historical intervals, switch user scenarios, and click outlier nodes to inspect customer diagnostics.
+      </p>
+
+      <div class="dashboard-container">
+        <!-- Left panel controls -->
+        <aside class="dash-controls-panel glass-panel" aria-label="Dashboard Simulation Controls">
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="select-algorithm">Algorithm Model</label>
+            <select class="dash-select" id="select-algorithm">
+              <option value="dbscan">HDBSCAN (Density-Based)</option>
+              <option value="kmeans">K-Means Centroid Cluster</option>
+              <option value="isolation">Isolation Forest</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="input-sensitivity">Alert Sensitivity</label>
+            <div class="dash-slider-wrap">
+              <input type="range" class="dash-range" id="input-sensitivity" min="1" max="100" value="65">
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">
+              <span>Low (Core Only)</span>
+              <span>High (Pre-Drift)</span>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label">Active Scenario</label>
+            <div class="scenario-buttons">
+              <button class="btn-scenario stable active" id="btn-scen-stable">Stable Baseline</button>
+              <button class="btn-scenario warning" id="btn-scen-warning">Minor Drift</button>
+              <button class="btn-scenario critical" id="btn-scen-critical">Critical Alert Vol</button>
+            </div>
+          </div>
+
+          <div class="time-travel-wrap">
+            <label class="ctrl-label" for="input-time-travel">Time Travel Slider</label>
+            <input type="range" class="dash-range" id="input-time-travel" min="1" max="4" value="4" step="1">
+            <div class="time-ticks">
+              <span class="time-tick" id="tick-1">1h</span>
+              <span class="time-tick" id="tick-2">24h</span>
+              <span class="time-tick" id="tick-3">7d</span>
+              <span class="time-tick active" id="tick-4">30d</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Central Graph Panel -->
+        <section class="dash-graph-panel glass-panel" aria-label="Live Cluster Scatter Plot">
+          <div class="dash-graph-header">
+            <span class="graph-title">High-Dimensional Cluster Scatter Plot</span>
+            <div class="graph-status-badge" id="graph-status-badge">
+              <span class="status-green-dot" aria-hidden="true" id="badge-status-dot"></span>
+              <span id="badge-status-text">Anomaly Level: Normal</span>
+            </div>
+          </div>
+          
+          <div class="graph-canvas-container">
+            <canvas id="dash-canvas"></canvas>
+            <div class="graph-tooltip" id="graph-tooltip" role="tooltip" aria-hidden="true">
+              <h4 id="tooltip-title">Customer #8942</h4>
+              <div class="risk-row">
+                <span>Anomaly Confidence:</span>
+                <span class="risk-val" id="tooltip-confidence">97.4%</span>
+              </div>
+              <div class="risk-row">
+                <span>Predicted Churn Risk:</span>
+                <span class="risk-val danger" id="tooltip-risk">92%</span>
+              </div>
+            </div>
+            <div class="graph-hint">Double-click to sweep-scan | Drag to orbit 3D space</div>
+          </div>
+        </section>
+
+        <!-- Right Alerts list -->
+        <aside class="dash-alert-panel glass-panel" aria-label="Live Anomaly Alert Feed">
+          <div class="alert-panel-header">
+            <h3 class="alert-feed-title">Live Anomaly Feed</h3>
+            <span class="alert-feed-sub">Active alerts flagging behavioral outliers</span>
+          </div>
+          
+          <div class="alert-feed-scroller" id="alert-feed" role="log">
+            <!-- Alert items populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Explainability Side Drawer -->
+    <section class="explain-drawer" id="explain-drawer" aria-labelledby="drawer-cust-id" aria-hidden="true" role="dialog">
+      <button class="drawer-close" id="btn-drawer-close" aria-label="Close details panel">&times;</button>
+      
+      <div class="drawer-title-area">
+        <h3 class="drawer-cust-id" id="drawer-cust-id">Customer #8942</h3>
+        <div class="drawer-cust-risk-wrap">
+          <svg class="risk-circular-svg" viewBox="0 0 64 64">
+            <circle class="risk-circle-bg" cx="32" cy="32" r="30"></circle>
+            <circle class="risk-circle-fg" id="drawer-risk-circle" cx="32" cy="32" r="30"></circle>
+            <text class="risk-circle-text" x="32" y="36" text-anchor="middle" transform="rotate(90 32 32)" id="drawer-risk-text">92%</text>
+          </svg>
+          <div>
+            <span class="ctrl-label" style="margin-bottom:2px;">Predicted Risk</span>
+            <span style="font-weight:700; color:var(--accent-neon);">CRITICAL OUTLIER</span>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="drawer-signals-title">Anomaly Deviation Signals</h4>
+      <ul class="drawer-signals-list" id="drawer-signals-list">
+        <!-- Populated dynamically -->
+      </ul>
+
+      <h4 class="drawer-action-title">Recommended Retention Action</h4>
+      <div class="drawer-action-box" id="drawer-action-box">
+        <!-- Populated dynamically -->
+      </div>
+      
+      <div class="btn-magnetic-container" style="margin-top: 2rem; width: 100%;">
+        <button class="btn-premium btn-primary" id="btn-drawer-action" style="width: 100%;">
+          <span class="btn-text">Execute Recommended Plan</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CUSTOMER RETENTION IMPACT METRICS & USE CASES
+         ========================================================================== -->
+    <section class="impact-sec" id="impact">
+      <h2>Retention Impact &amp; ROI</h2>
+      
+      <div class="impact-grid">
+        <div class="impact-card glass-card">
+          <span class="num-scroll" id="impact-num-1">94%</span>
+          <h4>Model Precision</h4>
+          <p>Extremely low false positives ensure account teams only engage drifting clients.</p>
+        </div>
+        <div class="impact-card glass-card">
+          <span class="num-scroll" id="impact-num-2">15x</span>
+          <h4>Return on Investment</h4>
+          <p>Prevented customer contract terminations deliver immediate recurring revenue.</p>
+        </div>
+        <div class="impact-card glass-card">
+          <span class="num-scroll" id="impact-num-3">3wk</span>
+          <h4>Integration Speed</h4>
+          <p>Out-of-the-box connectors sync behavioral logs from Segment, Mixpanel, and SQL.</p>
+        </div>
+      </div>
+
+      <div class="usecases-container">
+        <h2 style="font-size:1.8rem; margin-bottom:2rem;">Industry Case Studies</h2>
+        
+        <div class="tabs-nav" role="tablist">
+          <button class="tab-btn active" id="tab-btn-saas" role="tab" aria-selected="true" aria-controls="tab-panel-saas">SaaS &amp; Subscriptions</button>
+          <button class="tab-btn" id="tab-btn-fintech" role="tab" aria-selected="false" aria-controls="tab-panel-fintech">Fintech &amp; Banking</button>
+          <button class="tab-btn" id="tab-btn-telecom" role="tab" aria-selected="false" aria-controls="tab-panel-telecom">Telecom &amp; Infrastructure</button>
+        </div>
+
+        <div class="tab-content">
+          <!-- SaaS Panel -->
+          <div class="tab-panel active" id="tab-panel-saas" role="tabpanel" aria-labelledby="tab-btn-saas">
+            <div class="tab-panel-text">
+              <h3>Preventing Enterprise SaaS Downgrades</h3>
+              <p>
+                A leading team collab product mapped API drops and multi-user session duration drift. While key admins remained active, general users showed coordinate drift—flagging a high-risk downgrade.
+              </p>
+              <ul class="tab-metrics-list">
+                <li class="tab-metric-item">Saved 32 enterprise accounts in Q1</li>
+                <li class="tab-metric-item">Identified drift 42 days prior to contract renewal</li>
+              </ul>
+            </div>
+            <div class="tab-panel-graphic">
+              <div class="graphic-metric-box">
+                <span class="metric-giant">$3.4M</span>
+                <span class="metric-label">ARR Retained</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fintech Panel -->
+          <div class="tab-panel" id="tab-panel-fintech" role="tabpanel" aria-labelledby="tab-btn-fintech">
+            <div class="tab-panel-text">
+              <h3>Fintech Custody Churn Mitigation</h3>
+              <p>
+                A corporate treasury portal used clustering to identify institutions mapping irregular wire transactions paired with sudden support ticket escalations.
+              </p>
+              <ul class="tab-metrics-list">
+                <li class="tab-metric-item">Pre-empted capital outflow indicators with 89% accuracy</li>
+                <li class="tab-metric-item">Alerted relationship managers automatically via Slack hook</li>
+              </ul>
+            </div>
+            <div class="tab-panel-graphic">
+              <div class="graphic-metric-box">
+                <span class="metric-giant">28%</span>
+                <span class="metric-label">Retention Increase</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Telecom Panel -->
+          <div class="tab-panel" id="tab-panel-telecom" role="tabpanel" aria-labelledby="tab-btn-telecom">
+            <div class="tab-panel-text">
+              <h3>Spotting Quality-of-Service Telecom Churn</h3>
+              <p>
+                An ISP used clustering to overlay device latency logs with billing page query frequencies, isolating customers suffering connectivity problems before support requests were filed.
+              </p>
+              <ul class="tab-metrics-list">
+                <li class="tab-metric-item">Scans over 1.2M user profiles daily</li>
+                <li class="tab-metric-item">Triggered automatic router optimizations</li>
+              </ul>
+            </div>
+            <div class="tab-panel-graphic">
+              <div class="graphic-metric-box">
+                <span class="metric-giant">-18.4%</span>
+                <span class="metric-label">Churn Reduction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PLATFORM CAPABILITIES
+         ========================================================================== -->
+    <section class="capabilities-sec" id="capabilities">
+      <h2>Advanced Platform Capabilities</h2>
+      <div class="caps-grid">
+        <div class="glass-card cap-card" id="cap-card-1">
+          <div class="cap-icon">⚙</div>
+          <h3>High-Dimensional Feature Analysis</h3>
+          <p>Ingest over 120 customer activity telemetry metrics. HDBSCAN mapping evaluates complex coordinate arrays to isolate tiny, structural behavioral modifications.</p>
+        </div>
+        
+        <div class="glass-card cap-card" id="cap-card-2">
+          <div class="cap-icon">⚡</div>
+          <h3>Real-Time Streaming Anomaly Scores</h3>
+          <p>Evaluate logs on-the-fly. Points are continuously plotted into spatial coordinates using vector projections, flagging outliers in milliseconds.</p>
+        </div>
+
+        <div class="glass-card cap-card" id="cap-card-3">
+          <div class="cap-icon">🎛</div>
+          <h3>Auto-tuning Centroid Boundaries</h3>
+          <p>AI models automatically re-fit clusters daily. The baseline adapts to platform modifications, seasonal user habits, and custom feature weighting.</p>
+        </div>
+
+        <div class="glass-card cap-card" id="cap-card-4">
+          <div class="cap-icon">🔗</div>
+          <h3>Operational Retention Webhooks</h3>
+          <p>Instantly deploy insights. Deliver risk notifications to Salesforce, HubSpot, Zendesk, or custom endpoints to resolve accounts proactively.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         UPGRADED PRICING INTERACTIONS
+         ========================================================================== -->
+    <section class="pricing-sec" id="pricing">
+      <div class="pricing-container">
+        <!-- Interactive ROI and Pricing Slider -->
+        <div class="pricing-calc-box">
+          <div class="pricing-title-area">
+            <h3>Custom Growth Calculator</h3>
+            <p>Drag the slider below to adjust your monthly customer scale. See how your clusters adapt and calculate your target ARR savings.</p>
+          </div>
+
+          <div class="calc-slider-card">
+            <div class="calc-label-flex">
+              <span class="calc-label-text">Customers Analyzed / Month</span>
+              <span class="calc-val-text" id="calc-volume-text">100,000</span>
+            </div>
+            
+            <input type="range" class="dash-range" id="input-calc-slider" min="10000" max="1000000" value="100000" step="10000" aria-valuemin="10000" aria-valuemax="1000000" aria-valuenow="100000">
+            
+            <div class="mini-cluster-wrap" aria-hidden="true">
+              <canvas id="calc-mini-canvas"></canvas>
+            </div>
+
+            <div class="roi-meter-container">
+              <span class="roi-label">Estimated Monthly Retention Savings:</span>
+              <span class="roi-val" id="calc-roi-val">$4,200/mo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static pricing tier highlight -->
+        <div class="glass-card pricing-static-card" id="price-card-tier">
+          <div class="price-head">
+            <span class="price-tier">Enterprise Scaling Pro</span>
+            <div style="margin-top: 1rem;">
+              <span class="price-amt" id="pricing-cost-text">$499</span>
+              <span class="price-period">/ month</span>
+            </div>
+          </div>
+          
+          <ul class="pricing-features-list">
+            <li>HDBSCAN Real-time anomaly detection</li>
+            <li>Explainability diagnostic dashboard</li>
+            <li>Custom Webhook integrations</li>
+            <li>Standard SLA &amp; developer onboarding support</li>
+            <li>Daily auto-retuning clustering centroids</li>
+          </ul>
+
+          <div class="btn-magnetic-container" style="width: 100%;">
+            <a href="#contact" class="btn-premium btn-primary" id="btn-pricing-cta" style="width: 100%;">
+              <span class="btn-text">Select Growth Tier</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         TESTIMONIALS SECTION
+         ========================================================================== -->
+    <section class="testimonials-sec" id="testimonials">
+      <h2>Endorsed by Top Operations</h2>
+      
+      <div class="testi-container">
+        <div class="testi-slider" id="testi-slider">
+          <!-- Slide 1 -->
+          <div class="testi-slide">
+            <blockquote class="testi-quote">
+              "Standard threshold rules kept firing flags too late, after accounts had already canceled. Clustrix AI's unsupervised models spotted our drifting clients 45 days in advance, allowing us to prevent over $800k in contract downgrades."
+            </blockquote>
+            <div class="testi-author">
+              <svg class="testi-avatar" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="18" fill="url(#avatar-grad-1)"></circle>
+                <path d="M10 32 C 10 24, 30 24, 30 32" fill="none" stroke="#f8fafc" stroke-width="2"></path>
+                <circle cx="20" cy="15" r="5" fill="#f8fafc"></circle>
+                <defs>
+                  <linearGradient id="avatar-grad-1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--primary)"/>
+                    <stop offset="100%" stop-color="var(--secondary)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="author-info">
+                <span class="author-name">Sarah Jenkins</span>
+                <span class="author-title">VP of Customer Success, VantaCorp</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testi-slide">
+            <blockquote class="testi-quote">
+              "We have millions of high-dimensional API events. Manual threshold configuration was impossible. Clustrix scaled seamlessly, auto-fitting customer clusters daily and alerting relationship managers before billing hesitation signs arose."
+            </blockquote>
+            <div class="testi-author">
+              <svg class="testi-avatar" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="18" fill="url(#avatar-grad-2)"></circle>
+                <path d="M10 32 C 10 24, 30 24, 30 32" fill="none" stroke="#f8fafc" stroke-width="2"></path>
+                <circle cx="20" cy="15" r="5" fill="#f8fafc"></circle>
+                <defs>
+                  <linearGradient id="avatar-grad-2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--secondary)"/>
+                    <stop offset="100%" stop-color="var(--accent-cyan)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="author-info">
+                <span class="author-name">Marcus Sterling</span>
+                <span class="author-title">Chief Data Officer, Custodian Capital</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-controls">
+          <button class="testi-arrow" id="btn-testi-prev" aria-label="Previous testimonial">&larr;</button>
+          <button class="testi-arrow" id="btn-testi-next" aria-label="Next testimonial">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CONTACT / GET STARTED
+         ========================================================================== -->
+    <section class="contact-sec" id="contact">
+      <div class="contact-container glass-panel">
+        <div class="contact-text-side">
+          <h3>Get Started with Clustrix AI</h3>
+          <p>
+            Connect with an analytics expert today to evaluate your current customer log pipelines and discover what cluster-based detection can save your business.
+          </p>
+          
+          <div class="contact-channels">
+            <div class="channel-item">
+              <div class="channel-icon" aria-hidden="true">✉</div>
+              <span>integrations@clustrix.ai</span>
+            </div>
+            <div class="channel-item">
+              <div class="channel-icon" aria-hidden="true">🗺</div>
+              <span>San Francisco, California</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <input type="text" class="form-input" id="form-name" placeholder=" " required>
+            <label class="form-label" for="form-name">Name</label>
+          </div>
+          
+          <div class="form-group">
+            <input type="email" class="form-input" id="form-email" placeholder=" " required>
+            <label class="form-label" for="form-email">Email Address</label>
+          </div>
+
+          <div class="form-group">
+            <select class="form-input dash-select" id="form-volume" required style="padding-top: 0.8rem; padding-bottom: 0.8rem;">
+              <option value="" disabled selected hidden></option>
+              <option value="small">&lt; 10,000 monthly users</option>
+              <option value="medium">10,000 - 100,000 users</option>
+              <option value="large">100,000 - 1,000,000 users</option>
+              <option value="enterprise">&gt; 1,000,000 users</option>
+            </select>
+            <label class="form-label" for="form-volume">Monthly User Scale</label>
+          </div>
+
+          <div class="btn-magnetic-container" style="width: 100%;">
+            <button class="btn-premium btn-primary" id="btn-submit" type="submit" style="width: 100%;">
+              <span class="btn-text">Submit Request</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       COMMAND PALETTE (Ctrl+K / ⌘K)
+       ========================================================================== -->
+  <div class="cmd-palette-backdrop" id="cmd-palette-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="cmd-palette">
+      <div class="cmd-input-wrap">
+        <span class="cmd-search-icon" aria-hidden="true">🔍</span>
+        <input type="text" class="cmd-input" id="cmd-search-input" placeholder="Type a command or query..." aria-label="Command search">
+        <span class="cmd-esc-badge">ESC</span>
+      </div>
+      <ul class="cmd-list" id="cmd-list">
+        <li class="cmd-item selected" id="cmd-item-1" data-command="goto-dashboard">
+          <div class="cmd-item-label">
+            <span>📊</span>
+            <span>Show dashboard (trigger warning state)</span>
+          </div>
+          <span class="cmd-shortcut">⏎</span>
+        </li>
+        <li class="cmd-item" id="cmd-item-2" data-command="goto-pricing">
+          <div class="cmd-item-label">
+            <span>🏷</span>
+            <span>View enterprise pricing plans</span>
+          </div>
+          <span class="cmd-shortcut">⏎</span>
+        </li>
+        <li class="cmd-item" id="cmd-item-3" data-command="toggle-audio">
+          <div class="cmd-item-label">
+            <span>🔊</span>
+            <span>Toggle interface synthesizer sounds</span>
+          </div>
+          <span class="cmd-shortcut">⏎</span>
+        </li>
+        <li class="cmd-item" id="cmd-item-4" data-command="overclock">
+          <div class="cmd-item-label">
+            <span>⚡</span>
+            <span>Toggle AI Overclock matrix mode</span>
+          </div>
+          <span class="cmd-shortcut">⏎</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="logo footer-logo" aria-hidden="true">
+        <div class="logo-icon">
+          <div class="logo-circle"></div>
+          <div class="logo-dot"></div>
+        </div>
+        <span>CLUSTRIX AI</span>
+      </div>
+      
+      <div class="footer-links">
+        <a href="#how-it-works" class="footer-link">How it Works</a>
+        <a href="#dashboard" class="footer-link">Dashboard Demo</a>
+        <a href="#pricing" class="footer-link">Pricing Plans</a>
+        <a href="#contact" class="footer-link">Contact Sales</a>
+      </div>
+      
+      <p class="footer-copyright" id="footer-copyright-text">
+        &copy; 2026 Clustrix AI, Inc. All rights reserved. Precision unsupervised drift clustering and anomaly detection.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript Script -->
+  <script src="app.js"></script>
+</body>
+</html>
